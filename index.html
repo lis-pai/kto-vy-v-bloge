@@ -214,12 +214,16 @@ function scores(){
   const rank=k=>{const p=tie.indexOf(k);return p<0?99:p};
   const keys=Object.keys(s).sort((a,b)=> s[b]-s[a] || rank(a)-rank(b));
   const n=Q.filter(q=>q.kind==="type").length;
-  return {s, n, keys, top:keys[0], second:keys[1], mix: s[keys[0]]-s[keys[1]]<=1};
+  const t0=s[keys[0]];
+  const near=keys.filter(k=>s[k]>=t0-1);                 // типы, отстающие от первого не больше чем на 1 балл
+  const mode = near.length>=3 ? "flat" : near.length===2 ? "mix" : "clear";
+  const seconds = mode==="clear" ? keys.slice(1).filter(k=>s[k]===s[keys[1]] && s[k]>0) : near.slice(1);
+  return {s, n, keys, top:keys[0], second:keys[1], near, seconds, mode, mix: mode==="mix"};
 }
 
-function typeCard(k, second){
+function typeCard(k, second, label){
   const t=TYPES[k];
-  return `<div class="card ${second?"second":""}"><div class="lbl">${second?"Ваша вторая сторона":"Ваш тип блогера"}</div>
+  return `<div class="card ${second?"second":""}"><div class="lbl">${label||(second?"Ваша вторая сторона":"Ваш тип блогера")}</div>
     <div class="type"><div class="ico">${ICONS[k]}</div><div><h3>${t.name}</h3><div class="role">${t.role}</div><p>${t.text}</p></div></div>
     <div class="formats">${t.formats.map(f=>`<span>${f}</span>`).join("")}</div></div>`;
 }
@@ -232,7 +236,12 @@ function result(){
   $("#app").innerHTML = `<div class="screen on">
     <div class="kicker">Готово, ${esc(A.name)}</div><h2>Вот какая вы <em>в блоге</em></h2><p class="hint">Это подсказка, а не приговор. Навигатор разберёт её с вами на созвоне.</p>
     ${r.mix?`<div class="card mixc"><div class="lbl">Смешанный тип</div><div class="mixname">${TYPES[r.top].name} <em>+</em> ${TYPES[r.second].name}</div><p>Два типа у вас почти на равных, и это сильная сторона: в блоге можно соединить обе подачи. Например, ${TYPES[r.top].formats[0]} и ${TYPES[r.second].formats[0]}.</p></div>`:""}
-    ${typeCard(r.top)}${typeCard(r.second,true)}
+    ${r.mode==="flat"?`<div class="card mixc"><div class="lbl">Универсальный профиль</div><div class="mixname">Вы <em>универсал</em></div><p>Ярко выраженного типа у вас нет: чуть сильнее ${TYPES[r.top].name.toLowerCase()}, а рядом почти на равных ${r.near.slice(1).map(k=>TYPES[k].name.toLowerCase()).join(", ")}. Вам подойдут разные форматы. Это и плюс, и задача: на созвоне с навигатором выберете, какую подачу сделать главной, чтобы блог узнавали.</p></div>
+      ${typeCard(r.top,false,"Чуть ближе всего")}
+      <div class="card"><div class="lbl">И почти на равных</div>${r.near.slice(1).map(k=>`<div class="type" style="margin:10px 0"><div class="ico" style="flex-basis:44px;height:44px">${ICONS[k]}</div><div><h3 style="font-size:22px">${TYPES[k].name}</h3><div class="role" style="font-size:17px;margin:0">${TYPES[k].role}</div></div></div>`).join("")}</div>`
+    : r.mode==="mix" ? `${typeCard(r.top)}${typeCard(r.second,true)}`
+    : r.seconds.length>1 ? `${typeCard(r.top)}<div class="card"><div class="lbl">Другие ваши стороны, поровну</div><div class="formats">${r.seconds.map(k=>`<span>${TYPES[k].name}</span>`).join("")}</div></div>`
+    : `${typeCard(r.top)}${r.seconds.length?typeCard(r.second,true):""}`}
     <div class="card"><div class="lbl">Ваш профиль</div>${r.keys.map(k=>`<div class="pr"><span class="pn">${TYPES[k].name}</span><span class="pb"><i style="width:${Math.round(r.s[k]/r.n*100)}%"></i></span><span class="pv">${Math.round(r.s[k]/r.n*100)}%</span></div>`).join("")}</div>
     <div class="card"><div class="lbl">Ваши опоры</div><div class="formats">${(A.qual||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
     <div class="card"><div class="lbl">Ваше «зачем»</div><div class="why">«${esc(A.why.replace(/^я веду блог,?\s*потому что\s*/i,"Я веду блог, потому что "))}»</div></div>
@@ -250,7 +259,7 @@ function send(r){
   if(!ENDPOINT){ $("#sent") && ($("#sent").textContent=""); return; }
   const t=k=>TYPES[k].name;
   const pct=k=>Math.round(r.s[k]/r.n*100);
-  const row={"Имя":A.name,"Telegram":A.tg,"Тип":r.mix?`${t(r.top)} + ${t(r.second)}`:t(r.top),"Ведущий тип":t(r.top),"Второй тип":t(r.second),
+  const row={"Имя":A.name,"Telegram":A.tg,"Тип":r.mode==="flat"?`Универсал: ${r.near.map(t).join(", ")}`:r.mode==="mix"?`${t(r.top)} + ${t(r.second)}`:t(r.top),"Ведущий тип":t(r.top),"Второй тип":r.seconds.map(t).join(", "),
     "Профиль":r.keys.map(k=>`${t(k)} ${pct(k)}%`).join(", "),"Качества":(A.qual||[]).join(", "),"«Я веду блог, потому что…»":A.why,
     "Почему сейчас":A.why_now,"Успех через 3 мес.":A.success,"Часов в неделю":A.hours,"О чём может говорить часами":A.talk,"Что останавливает":(A.fear||[]).join(", "),
     "Чем гордится":A.proud||"","Что изменилось за 2–3 года":A.change||"","Когда помогла человеку":A.helped||"",
