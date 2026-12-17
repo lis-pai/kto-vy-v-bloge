@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кто вы в блоге · Prime Blogging</title>
+<meta name="description" content="Короткий тест от навигатора Prime Blogging: какой блог подходит именно вам">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf3ef;--ink:#2b1519;--acc:#7b1e2e;--acc2:#93283a;--gold:#b8925a;--gold2:#d9bc8c;--soft:#f3e4e1;--line:#e8d3cc;--mute:#8c6f6f}
+html,body{height:100%}
+body{font-family:Geist,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.wrap{max-width:620px;margin:0 auto;padding:22px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:22px}.logo i{color:var(--gold)}
+.count{font-size:13px;color:var(--mute)}
+.bar{height:4px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:28px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold) 40%,var(--acc));transition:width .35s}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:46px;line-height:1.02;margin-bottom:14px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+h2{font-size:32px;line-height:1.1;margin-bottom:8px}
+.hint{color:var(--mute);font-size:14px;margin-bottom:20px}
+.lead{font-size:17px;margin-bottom:22px}
+.hero{position:relative;background:#fff;border:1px solid var(--gold2);border-radius:26px;padding:26px 22px;overflow:hidden;margin-bottom:20px}
+.hero .blob{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(217,188,140,.45),transparent 70%)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.pill{background:var(--soft);border-radius:99px;padding:6px 14px;font-size:14px}
+.pill b{color:var(--acc);font-weight:500}
+label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border .2s}
+textarea{min-height:120px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--acc2)}
+.opt .dot{flex:0 0 20px;height:20px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px;position:relative}
+.opt.sel{border-color:var(--acc);background:#fdf8f6;box-shadow:0 6px 18px rgba(123,30,46,.12)}
+.opt.sel .dot{border-color:var(--acc);background:var(--acc)}
+.opt.sel .dot:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;transition:all .15s}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;font:inherit;font-size:16px;border-radius:99px;padding:15px 20px;cursor:pointer;border:0;text-align:center;text-decoration:none;display:inline-block}
+.btn.main{background:linear-gradient(#9b2c3d,#7b1e2e 60%,#651826);color:#fff;border:1px solid var(--gold);box-shadow:0 8px 20px rgba(123,30,46,.25)}
+.btn.main:disabled{opacity:.4;box-shadow:none;cursor:default}
+.btn.ghost{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.err{color:var(--acc);font-size:14px;margin-top:10px;min-height:20px}
+/* результат */
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:14px}
+.type{display:flex;gap:14px;align-items:flex-start}
+.type .ico{flex:0 0 58px;height:58px;border-radius:50%;background:var(--soft);border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center}
+.type .ico svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.type h3{font-size:28px;line-height:1.05}
+.type .role{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--acc);font-size:19px;margin-bottom:6px}
+.type p{font-size:15px}
+.formats{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.formats span{background:var(--soft);color:var(--acc);border:1px solid var(--line);border-radius:99px;font-size:13px;padding:4px 12px}
+.second{opacity:.92}
+.second h3{font-size:24px}
+.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.why{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.25}
+.dark{background:linear-gradient(160deg,#7b1e2e,#4f111c);color:#faf3ef;border:1px solid var(--gold)}
+.dark .lbl{color:var(--gold2)}
+.dark ol{padding-left:20px;margin:6px 0 14px}
+.dark li{margin-bottom:4px}
+.dark .btn.main{width:100%}
+.dark .row{display:flex;gap:8px}
+.dark .btn.ghost{color:#faf3ef;border-color:var(--gold);flex:1}
+.dark .btn.main{background:linear-gradient(#e3c896,#b8925a);color:#3a1a1f;border:0}
+.ok{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+.foot{margin-top:auto;padding-top:28px;font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:420px){h1{font-size:38px}h2{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">Prime <i>Blogging</i></div><div class="count" id="count"></div></div>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="app"></div>
+  <div class="foot">Тест навигатора Prime Blogging. Ответы видите только вы и команда курса.</div>
+</div>
+
+<script>
+// ===== Настройки =====
+// Адрес приёма ответов (Google Apps Script, таблица навигатора). Пусто — ответы не отправляются.
+const ENDPOINT = "";
+
+// ===== Типы =====
+const ICONS = {
+  P:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>',
+  I:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>',
+  T:'<svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.4L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.6z"/></svg>',
+  H:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  L:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  S:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'
+};
+const TYPES = {
+  P:{name:"Практик",role:"«Покажу, как сделать»",text:"Вам проще показать, чем объяснять. Людям нравится смотреть, как у вас всё получается в руках, и повторять за вами.",formats:["процесс","до / после","туториалы","обзоры","один день из жизни"]},
+  I:{name:"Исследователь",role:"«Разберусь за вас»",text:"Вы любите докопаться до сути и разложить всё по полочкам. Вам доверяют, потому что вы проверяете и объясняете глубже других.",formats:["разборы","мифы и факты","сравнения","ответы на вопросы","«почему это работает»"]},
+  T:{name:"Творец",role:"«Рассказчик»",text:"У вас свой взгляд, вкус и чувство юмора. Вы цепляете историей, атмосферой и образом, а не сухими фактами.",formats:["сторителлинг","скетчи","эстетика","ролики-настроение","юмор"]},
+  H:{name:"Помощник",role:"«Подруга, которая поддержит»",text:"С вами легко и тепло. Люди приходят к вам за поддержкой и честным словом, и в блоге за этим придут тоже.",formats:["личные истории","разговорные ролики","советы","общение с подписчиками","честно о сложном"]},
+  L:{name:"Лидер",role:"«Эксперт и вдохновитель»",text:"Вы умеете заряжать и вести за собой. Людям интересны ваши цели, решения и результаты, а вам не страшно говорить о своей ценности.",formats:["кейсы","мотивация","экспертные советы","путь к цели","продажи через контент"]},
+  S:{name:"Систематизатор",role:"«Наведу порядок»",text:"Вы собранная и надёжная, у вас всё по шагам. Ваш контент сохраняют, потому что по нему удобно действовать.",formats:["подборки","чек-листы","планы","гайды","«5 вещей, которые…»"]}
+};
+
+// ===== Вопросы =====
+const Q = [
+  {id:"name", kind:"intro"},
+  {id:"why_now", part:"Зачем мне блог", kind:"text", q:"Почему вы решили вести блог <em>именно сейчас</em>?", hint:"Пару предложений, как написали бы подруге"},
+  {id:"success", part:"Зачем мне блог", kind:"one", q:"Что для вас будет успехом через <em>3 месяца</em>?", opts:["Деньги с блога","Клиенты на мои услуги или продукт","Аудитория и узнаваемость","Удовольствие и самовыражение","Пока не знаю"]},
+  {id:"hours", part:"Зачем мне блог", kind:"one", q:"Сколько часов в неделю вы <em>реально</em> готовы уделять блогу?", opts:["До 3 часов","3–5 часов","5–10 часов","Больше 10 часов"]},
+  {id:"talk", part:"Зачем мне блог", kind:"text", q:"О чём вы можете говорить <em>часами</em>?", hint:"Темы, на которые вас не остановить"},
+  {id:"fear", part:"Зачем мне блог", kind:"many", max:2, q:"Что больше всего <em>останавливает</em>?", hint:"Выберите одно или два", opts:["Страшно говорить на камеру","Что подумают знакомые","Хейт и злые комментарии","«Я никто, кому это интересно»","Не знаю, о чём говорить","Не хватает времени"]},
+  {id:"t1", part:"Какая вы в блоге", kind:"type", q:"Подруга просит совета. Вы <em>скорее</em>…", opts:{P:"Покажу на своём примере, как сделать",I:"Найду информацию и разложу по полочкам",T:"Расскажу историю, чтобы было понятно",H:"Сначала выслушаю и поддержу",L:"Скажу, что делать, и подтолкну начать",S:"Распишу план по шагам"}},
+  {id:"t2", part:"Какая вы в блоге", kind:"type", q:"Свободный вечер. Что вас <em>зарядит</em>?", opts:{P:"Сделать что-то руками: приготовить, смастерить, навести красоту",I:"Залипнуть в статьи и видео, разобраться в новой теме",T:"Фото, музыка, творчество, придумать образ",H:"Встретиться с близкими и поговорить по душам",L:"Поработать над своей целью или проектом",S:"Разобрать дела, составить списки, навести порядок"}},
+  {id:"t3", part:"Какая вы в блоге", kind:"type", q:"Какой ролик вам было бы <em>проще всего</em> снять?", opts:{P:"Процесс: как я что-то делаю, до и после",I:"Разбор: почему это работает, мифы и факты",T:"Красивый ролик-настроение или скетч",H:"Разговор по душам, личная история",L:"Мой кейс и результат",S:"Подборка «5 вещей, которые…» или чек-лист"}},
+  {id:"t4", part:"Какая вы в блоге", kind:"type", q:"За что вас <em>чаще хвалят</em>?", opts:{P:"Золотые руки, всё получается на деле",I:"Умная, всё знает и всё проверит",T:"Вкус, фантазия, необычный взгляд",H:"Тёплая, с вами легко",L:"Заряжаете и ведёте за собой",S:"Собранная и надёжная"}},
+  {id:"t5", part:"Какая вы в блоге", kind:"type", q:"Какой блогер вам <em>ближе</em>?", opts:{P:"Показывает жизнь и дела в реальном времени",I:"Эксперт, который глубоко объясняет",T:"Эстет или с хорошим юмором",H:"Как подруга, делится честно",L:"Про результаты, деньги и рост",S:"Полезный: подборки и инструкции"}},
+  {id:"t6", part:"Какая вы в блоге", kind:"type", q:"Что в ведении блога кажется вам <em>самым приятным</em>?", opts:{P:"Снимать и делать, а не планировать",I:"Смотреть статистику и понимать, что сработало",T:"Придумывать идеи и визуал",H:"Общаться с подписчиками",L:"Продавать и расти в цифрах",S:"Вести контент-план и всё по графику"}},
+  {id:"qual", part:"Ваши сильные стороны", kind:"many", max:3, min:3, chips:true, q:"Выберите <em>3 качества</em>, которые больше всего про вас", opts:["Юмор","Спокойствие","Честность","Любознательность","Доброта","Смелость","Упорство","Вкус и стиль","Умею объяснять","Умею слушать","Организованность","Энергия и драйв","Эмпатия","Критичный ум","Креативность","Надёжность","Открытость","Внимание к деталям"]},
+  {id:"why", part:"Последний вопрос", kind:"text", q:"Закончите фразу: «Я веду блог, <em>потому что</em>…»", hint:"К этой фразе вы будете возвращаться, когда захочется всё бросить", prefix:true}
+];
+const TOTAL = Q.length - 1;
+let i = 0; const A = {}; const ORDER = {};
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function progress(){
+  $("#bar").style.width = (i/TOTAL*100)+"%";
+  $("#count").textContent = (i>0 && i<=TOTAL) ? `${i} из ${TOTAL}` : "";
+}
+
+function render(){
+  progress(); window.scrollTo({top:0,behavior:"smooth"});
+  const q = Q[i]; let h = "";
+  if (i > TOTAL) return result();
+  if (q.kind === "intro"){
+    h = `<div class="screen on"><div class="hero"><div class="blob"></div>
+      <div class="kicker">Тест от навигатора потока</div>
+      <h1>Кто вы <em>в блоге</em>?</h1>
+      <p class="lead">13 коротких вопросов про вас, а не про алгоритмы. В конце вы сразу увидите свой тип блогера и форматы, которые вам подойдут.</p>
+      <div class="pills"><span class="pill"><b>7–10</b> минут</span><span class="pill">правильных ответов <b>нет</b></span></div></div>
+      <label class="f">Как вас зовут?</label><input type="text" id="nm" value="${esc(A.name||"")}" placeholder="Имя">
+      <label class="f">Ваш ник в Telegram</label><input type="text" id="tg" value="${esc(A.tg||"")}" placeholder="@nick">
+      <div class="err" id="err"></div>
+      <div class="nav"><button class="btn main" id="go">Начать</button></div></div>`;
+    $("#app").innerHTML = h;
+    $("#go").onclick = () => { const n=$("#nm").value.trim(), t=$("#tg").value.trim();
+      if(!n||!t){$("#err").textContent="Напишите имя и ник, чтобы навигатор увидел ваши ответы";return}
+      A.name=n; A.tg=t.startsWith("@")?t:"@"+t; i++; render(); };
+    return;
+  }
+  h = `<div class="screen on"><div class="kicker">${q.part}</div><h2>${q.q}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:'<p class="hint"></p>'}`;
+  if (q.kind === "text") h += `<textarea id="tx" placeholder="${q.prefix?'Я веду блог, потому что…':'Ваш ответ'}">${esc(A[q.id]||"")}</textarea>`;
+  if (q.kind === "one") h += `<div class="opts">${q.opts.map((o,k)=>`<button class="opt ${A[q.id]===o?"sel":""}" data-v="${esc(o)}"><span class="dot"></span>${o}</button>`).join("")}</div>`;
+  if (q.kind === "type"){ ORDER[q.id] = ORDER[q.id] || shuffle(Object.keys(q.opts));
+    h += `<div class="opts">${ORDER[q.id].map(k=>`<button class="opt ${A[q.id]===k?"sel":""}" data-v="${k}"><span class="dot"></span>${q.opts[k]}</button>`).join("")}</div>`; }
+  if (q.kind === "many"){ const cur=A[q.id]||[];
+    h += q.chips ? `<div class="chips">${q.opts.map(o=>`<button class="chip ${cur.includes(o)?"sel":""}" data-v="${esc(o)}">${o}</button>`).join("")}</div>`
+                 : `<div class="opts">${q.opts.map(o=>`<button class="opt ${cur.includes(o)?"sel":""}" data-v="${esc(o)}"><span class="dot"></span>${o}</button>`).join("")}</div>`; }
+  const last = i===TOTAL;
+  h += `<div class="nav"><button class="btn ghost" id="back">Назад</button><button class="btn main" id="next">${last?"Узнать результат":"Дальше"}</button></div></div>`;
+  $("#app").innerHTML = h;
+  $("#back").onclick = () => { save(); i--; render(); };
+  const next = $("#next");
+  const valid = () => { const v=A[q.id];
+    if(q.kind==="text") return ($("#tx").value.trim().length>1);
+    if(q.kind==="many") return v && v.length >= (q.min||1);
+    return !!v; };
+  const upd = () => next.disabled = !valid();
+  function save(){ if(q.kind==="text") A[q.id]=$("#tx").value.trim(); }
+  if(q.kind==="text") $("#tx").oninput = upd;
+  document.querySelectorAll(".opt,.chip").forEach(b => b.onclick = () => {
+    const v=b.dataset.v;
+    if(q.kind==="many"){ let cur=A[q.id]||[];
+      if(cur.includes(v)) cur=cur.filter(x=>x!==v); else { if(cur.length>=q.max) cur=cur.slice(1); cur=cur.concat(v); }
+      A[q.id]=cur; document.querySelectorAll(".opt,.chip").forEach(x=>x.classList.toggle("sel",cur.includes(x.dataset.v))); upd(); }
+    else { A[q.id]=v; document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b)); upd();
+      setTimeout(()=>{ if(Q[i]===q){ i++; render(); } }, 260); }
+  });
+  next.onclick = () => { save(); if(!valid()) return; i++; render(); };
+  upd();
+}
+
+function scores(){
+  const s={P:0,I:0,T:0,H:0,L:0,S:0};
+  Q.filter(q=>q.kind==="type").forEach(q=>{ if(A[q.id]) s[A[q.id]]++; });
+  // при равенстве первым идёт тип из последних ответов про ролики и похвалу
+  const tie=[A.t3,A.t4,A.t6,A.t1,A.t2,A.t5];
+  const rank=k=>{const p=tie.indexOf(k);return p<0?99:p};
+  const keys=Object.keys(s).sort((a,b)=> s[b]-s[a] || rank(a)-rank(b));
+  return {s, top:keys[0], second:keys[1]};
+}
+
+function typeCard(k, second){
+  const t=TYPES[k];
+  return `<div class="card ${second?"second":""}"><div class="lbl">${second?"Ваша вторая сторона":"Ваш тип блогера"}</div>
+    <div class="type"><div class="ico">${ICONS[k]}</div><div><h3>${t.name}</h3><div class="role">${t.role}</div><p>${t.text}</p></div></div>
+    <div class="formats">${t.formats.map(f=>`<span>${f}</span>`).join("")}</div></div>`;
+}
+
+const FRIENDS = "Привет! Прохожу курс по блогу, помоги, пожалуйста, ответь честно на 3 вопроса:\n1. За чем ты чаще всего ко мне обращаешься?\n2. Опиши меня тремя словами.\n3. О чём, по-твоему, мне стоило бы вести блог?";
+
+function result(){
+  $("#bar").style.width="100%"; $("#count").textContent="";
+  const r=scores(); send(r);
+  $("#app").innerHTML = `<div class="screen on">
+    <div class="kicker">Готово, ${esc(A.name)}</div><h2>Вот какая вы <em>в блоге</em></h2><p class="hint">Это подсказка, а не приговор. Навигатор разберёт её с вами на созвоне.</p>
+    ${typeCard(r.top)}${typeCard(r.second,true)}
+    <div class="card"><div class="lbl">Ваши опоры</div><div class="formats">${(A.qual||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+    <div class="card"><div class="lbl">Ваше «зачем»</div><div class="why">«${esc(A.why.replace(/^я веду блог,?\s*потому что\s*/i,"Я веду блог, потому что "))}»</div></div>
+    <div class="card dark"><div class="lbl">Последний шаг, 2 минуты</div>
+      <p>Отправьте эти вопросы 5 знакомым. Часто они видят в нас то, что мы сами считаем обычным.</p>
+      <ol><li>За чем ты чаще всего ко мне обращаешься?</li><li>Опиши меня тремя словами.</li><li>О чём, по-твоему, мне стоило бы вести блог?</li></ol>
+      <div class="row"><a class="btn main" target="_blank" href="https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(FRIENDS)}">Отправить в Telegram</a></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">Скопировать текст</button></div>
+      <p style="font-size:14px;margin-top:12px;color:var(--gold2)">Ответы знакомых пришлите навигатору в личку.</p></div>
+    <p class="ok" id="sent"></p></div>`;
+  $("#cp").onclick = async () => { try{ await navigator.clipboard.writeText(FRIENDS); $("#cp").textContent="Скопировано"; }catch(e){ prompt("Скопируйте текст:", FRIENDS); } };
+}
+
+function send(r){
+  if(!ENDPOINT){ $("#sent") && ($("#sent").textContent=""); return; }
+  const t=k=>TYPES[k].name;
+  const row={name:A.name,tg:A.tg,why_now:A.why_now,success:A.success,hours:A.hours,talk:A.talk,fear:(A.fear||[]).join(", "),
+    top:t(r.top),second:t(r.second),P:r.s.P,I:r.s.I,T:r.s.T,H:r.s.H,L:r.s.L,S:r.s.S,qual:(A.qual||[]).join(", "),why:A.why};
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)})
+    .then(()=>{ const e=$("#sent"); if(e) e.textContent="Ваши ответы ушли навигатору 🤍"; })
+    .catch(()=>{ const e=$("#sent"); if(e) e.textContent="Не получилось отправить ответы. Сделайте скриншот этой страницы и пришлите навигатору."; });
+}
+
+render();
+</script>
+</body>
+</html>
