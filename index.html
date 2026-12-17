@@ -77,6 +77,12 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 .dark .btn.ghost{color:#faf3ef;border-color:var(--gold);flex:1}
 .dark .btn.main{background:linear-gradient(#e3c896,#b8925a);color:#3a1a1f;border:0}
 .ok{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+.pr{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.pn{flex:0 0 118px}.pb{flex:1;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));border-radius:9px}
+.pv{flex:0 0 38px;text-align:right;color:var(--mute)}
+.mixc{border-color:var(--gold2)}.mixname{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;margin-bottom:6px}.mixname em{color:var(--gold);font-style:normal}
+.mixc p{font-size:15px}
 .foot{margin-top:auto;padding-top:28px;font-size:12px;color:var(--mute);text-align:center}
 @media(max-width:420px){h1{font-size:38px}h2{font-size:27px}}
 </style>
@@ -126,7 +132,16 @@ const Q = [
   {id:"t4", part:"Какая вы в блоге", kind:"type", q:"За что вас <em>чаще хвалят</em>?", opts:{P:"Золотые руки, всё получается на деле",I:"Умная, всё знает и всё проверит",T:"Вкус, фантазия, необычный взгляд",H:"Тёплая, с вами легко",L:"Заряжаете и ведёте за собой",S:"Собранная и надёжная"}},
   {id:"t5", part:"Какая вы в блоге", kind:"type", q:"Какой блогер вам <em>ближе</em>?", opts:{P:"Показывает жизнь и дела в реальном времени",I:"Эксперт, который глубоко объясняет",T:"Эстет или с хорошим юмором",H:"Как подруга, делится честно",L:"Про результаты, деньги и рост",S:"Полезный: подборки и инструкции"}},
   {id:"t6", part:"Какая вы в блоге", kind:"type", q:"Что в ведении блога кажется вам <em>самым приятным</em>?", opts:{P:"Снимать и делать, а не планировать",I:"Смотреть статистику и понимать, что сработало",T:"Придумывать идеи и визуал",H:"Общаться с подписчиками",L:"Продавать и расти в цифрах",S:"Вести контент-план и всё по графику"}},
+  {id:"t7", part:"Какая вы в блоге", kind:"type", q:"Какой комментарий под вашим роликом обрадует <em>сильнее всего</em>?", opts:{P:"«Повторила, всё получилось!»",I:"«Не знала, спасибо, что объяснили»",T:"«Как красиво! Пересматриваю уже третий раз»",H:"«Как будто подруга со мной поговорила»",L:"«Вы вдохновили меня начать»",S:"«Сохранила, точно пригодится»"}},
+  {id:"t8", part:"Какая вы в блоге", kind:"type", q:"Подписчица пишет: «У меня не получается». Что вы ответите <em>первым делом</em>?", opts:{P:"Сниму, как делаю сама, чтобы она повторила",I:"Спрошу, что именно не выходит, и найду причину",T:"Расскажу, как у меня тоже не получалось и что помогло",H:"Скажу, что это нормально, и поддержу",L:"Скажу: «Ты сможешь, делай вот это, и вперёд»",S:"Дам пошаговую инструкцию"}},
+  {id:"t9", part:"Какая вы в блоге", kind:"type", q:"Вас позвали выступить на 10 минут. О чём вам было бы <em>легче всего</em> говорить?", opts:{P:"Покажу на деле, как я что-то делаю",I:"Разберу тему, в которой хорошо разбираюсь",T:"Расскажу историю из жизни",H:"Поговорю о том, что многих волнует, по-честному",L:"Расскажу, как я добилась результата",S:"Дам понятный план из 5 шагов"}},
+  {id:"t10", part:"Какая вы в блоге", kind:"type", q:"Вы в чём-то <em>не разбираетесь</em>. Что делаете?", opts:{P:"Пробую сама, по ходу разберусь",I:"Читаю, сравниваю, ищу, как устроено",T:"Ищу необычный подход, чтобы было интересно",H:"Спрашиваю у знакомых, кто уже прошёл",L:"Нахожу лучшего специалиста и учусь у него",S:"Составляю план и иду по шагам"}},
+  {id:"t11", part:"Какая вы в блоге", kind:"type", q:"Если бы вы вели урок, каким бы он <em>был</em>?", opts:{P:"Практика: делаем вместе прямо на уроке",I:"Глубокий разбор с примерами и выводами",T:"Живой, с историями и юмором",H:"Тёплый, где каждый может поделиться",L:"Энергичный, после него хочется действовать",S:"Чёткий, с конспектом и чек-листом"}},
+  {id:"t12", part:"Какая вы в блоге", kind:"type", q:"Что вы чаще всего <em>пересылаете</em> подругам?", opts:{P:"Рецепты, лайфхаки, «смотри, как сделать»",I:"Статьи и видео, где что-то хорошо объяснили",T:"Красивое, смешное, мемы",H:"Трогательное или то, что поддержит",L:"Истории успеха и мотивацию",S:"Подборки, списки и полезные сохранёнки"}},
   {id:"qual", part:"Ваши сильные стороны", kind:"many", max:3, min:3, chips:true, q:"Выберите <em>3 качества</em>, которые больше всего про вас", opts:["Юмор","Спокойствие","Честность","Любознательность","Доброта","Смелость","Упорство","Вкус и стиль","Умею объяснять","Умею слушать","Организованность","Энергия и драйв","Эмпатия","Критичный ум","Креативность","Надёжность","Открытость","Внимание к деталям"]},
+  {id:"proud", part:"Про вас поглубже", kind:"text", optional:true, q:"Чем вы <em>гордитесь</em>, хотя об этом мало кто знает?", hint:"Можно пропустить. Это для разговора с навигатором"},
+  {id:"change", part:"Про вас поглубже", kind:"text", optional:true, q:"Что в вашей жизни сильно <em>изменилось</em> за последние 2–3 года и чему это вас научило?", hint:"Можно пропустить"},
+  {id:"helped", part:"Про вас поглубже", kind:"text", optional:true, q:"Вспомните, когда вы <em>помогли человеку</em> и вам было по-настоящему хорошо. Что это было?", hint:"Можно пропустить"},
   {id:"why", part:"Последний вопрос", kind:"text", q:"Закончите фразу: «Я веду блог, <em>потому что</em>…»", hint:"К этой фразе вы будете возвращаться, когда захочется всё бросить", prefix:true}
 ];
 const TOTAL = Q.length - 1;
@@ -148,8 +163,8 @@ function render(){
     h = `<div class="screen on"><div class="hero"><div class="blob"></div>
       <div class="kicker">Тест от навигатора потока</div>
       <h1>Кто вы <em>в блоге</em>?</h1>
-      <p class="lead">13 коротких вопросов про вас, а не про алгоритмы. В конце вы сразу увидите свой тип блогера и форматы, которые вам подойдут.</p>
-      <div class="pills"><span class="pill"><b>7–10</b> минут</span><span class="pill">правильных ответов <b>нет</b></span></div></div>
+      <p class="lead">Вопросы про вас, а не про алгоритмы. Почти везде ответ — одна кнопка. В конце вы сразу увидите свой тип блогера и форматы, которые вам подойдут.</p>
+      <div class="pills"><span class="pill"><b>12–15</b> минут</span><span class="pill">правильных ответов <b>нет</b></span></div></div>
       <label class="f">Как вас зовут?</label><input type="text" id="nm" value="${esc(A.name||"")}" placeholder="Имя">
       <label class="f">Ваш ник в Telegram</label><input type="text" id="tg" value="${esc(A.tg||"")}" placeholder="@nick">
       <div class="err" id="err"></div>
@@ -174,10 +189,10 @@ function render(){
   $("#back").onclick = () => { save(); i--; render(); };
   const next = $("#next");
   const valid = () => { const v=A[q.id];
-    if(q.kind==="text") return ($("#tx").value.trim().length>1);
+    if(q.kind==="text") return q.optional || ($("#tx").value.trim().length>1);
     if(q.kind==="many") return v && v.length >= (q.min||1);
     return !!v; };
-  const upd = () => next.disabled = !valid();
+  const upd = () => { next.disabled = !valid(); if(q.optional) next.textContent = $("#tx").value.trim() ? (last?"Узнать результат":"Дальше") : "Пропустить"; };
   function save(){ if(q.kind==="text") A[q.id]=$("#tx").value.trim(); }
   if(q.kind==="text") $("#tx").oninput = upd;
   document.querySelectorAll(".opt,.chip").forEach(b => b.onclick = () => {
@@ -195,11 +210,12 @@ function render(){
 function scores(){
   const s={P:0,I:0,T:0,H:0,L:0,S:0};
   Q.filter(q=>q.kind==="type").forEach(q=>{ if(A[q.id]) s[A[q.id]]++; });
-  // при равенстве первым идёт тип из последних ответов про ролики и похвалу
-  const tie=[A.t3,A.t4,A.t6,A.t1,A.t2,A.t5];
+  // при равенстве первым идёт тип из ответов про ролик, комментарий и похвалу
+  const tie=[A.t3,A.t7,A.t4,A.t9,A.t8,A.t6,A.t11,A.t1,A.t2,A.t5,A.t10,A.t12];
   const rank=k=>{const p=tie.indexOf(k);return p<0?99:p};
   const keys=Object.keys(s).sort((a,b)=> s[b]-s[a] || rank(a)-rank(b));
-  return {s, top:keys[0], second:keys[1]};
+  const n=Q.filter(q=>q.kind==="type").length;
+  return {s, n, keys, top:keys[0], second:keys[1], mix: s[keys[0]]-s[keys[1]]<=1};
 }
 
 function typeCard(k, second){
@@ -216,7 +232,9 @@ function result(){
   const r=scores(); send(r);
   $("#app").innerHTML = `<div class="screen on">
     <div class="kicker">Готово, ${esc(A.name)}</div><h2>Вот какая вы <em>в блоге</em></h2><p class="hint">Это подсказка, а не приговор. Навигатор разберёт её с вами на созвоне.</p>
+    ${r.mix?`<div class="card mixc"><div class="lbl">Смешанный тип</div><div class="mixname">${TYPES[r.top].name} <em>+</em> ${TYPES[r.second].name}</div><p>Два типа у вас почти на равных, и это сильная сторона: в блоге можно соединить обе подачи. Например, ${TYPES[r.top].formats[0]} и ${TYPES[r.second].formats[0]}.</p></div>`:""}
     ${typeCard(r.top)}${typeCard(r.second,true)}
+    <div class="card"><div class="lbl">Ваш профиль</div>${r.keys.map(k=>`<div class="pr"><span class="pn">${TYPES[k].name}</span><span class="pb"><i style="width:${Math.round(r.s[k]/r.n*100)}%"></i></span><span class="pv">${Math.round(r.s[k]/r.n*100)}%</span></div>`).join("")}</div>
     <div class="card"><div class="lbl">Ваши опоры</div><div class="formats">${(A.qual||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
     <div class="card"><div class="lbl">Ваше «зачем»</div><div class="why">«${esc(A.why.replace(/^я веду блог,?\s*потому что\s*/i,"Я веду блог, потому что "))}»</div></div>
     <div class="card dark"><div class="lbl">Последний шаг, 2 минуты</div>
@@ -232,8 +250,12 @@ function result(){
 function send(r){
   if(!ENDPOINT){ $("#sent") && ($("#sent").textContent=""); return; }
   const t=k=>TYPES[k].name;
-  const row={name:A.name,tg:A.tg,why_now:A.why_now,success:A.success,hours:A.hours,talk:A.talk,fear:(A.fear||[]).join(", "),
-    top:t(r.top),second:t(r.second),P:r.s.P,I:r.s.I,T:r.s.T,H:r.s.H,L:r.s.L,S:r.s.S,qual:(A.qual||[]).join(", "),why:A.why};
+  const pct=k=>Math.round(r.s[k]/r.n*100);
+  const row={"Имя":A.name,"Telegram":A.tg,"Тип":r.mix?`${t(r.top)} + ${t(r.second)}`:t(r.top),"Ведущий тип":t(r.top),"Второй тип":t(r.second),
+    "Профиль":r.keys.map(k=>`${t(k)} ${pct(k)}%`).join(", "),"Качества":(A.qual||[]).join(", "),"«Я веду блог, потому что…»":A.why,
+    "Почему сейчас":A.why_now,"Успех через 3 мес.":A.success,"Часов в неделю":A.hours,"О чём может говорить часами":A.talk,"Что останавливает":(A.fear||[]).join(", "),
+    "Чем гордится":A.proud||"","Что изменилось за 2–3 года":A.change||"","Когда помогла человеку":A.helped||"",
+    "Практик":r.s.P,"Исследователь":r.s.I,"Творец":r.s.T,"Помощник":r.s.H,"Лидер":r.s.L,"Систематизатор":r.s.S};
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)})
     .then(()=>{ const e=$("#sent"); if(e) e.textContent="Ваши ответы ушли навигатору 🤍"; })
     .catch(()=>{ const e=$("#sent"); if(e) e.textContent="Не получилось отправить ответы. Сделайте скриншот этой страницы и пришлите навигатору."; });
