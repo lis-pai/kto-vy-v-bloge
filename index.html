@@ -200,8 +200,7 @@ function render(){
     if(q.kind==="many"){ let cur=A[q.id]||[];
       if(cur.includes(v)) cur=cur.filter(x=>x!==v); else { if(cur.length>=q.max) cur=cur.slice(1); cur=cur.concat(v); }
       A[q.id]=cur; document.querySelectorAll(".opt,.chip").forEach(x=>x.classList.toggle("sel",cur.includes(x.dataset.v))); upd(); }
-    else { A[q.id]=v; document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b)); upd();
-      setTimeout(()=>{ if(Q[i]===q){ i++; render(); } }, 260); }
+    else { A[q.id]=v; document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b)); upd(); }
   });
   next.onclick = () => { save(); if(!valid()) return; i++; render(); };
   upd();
