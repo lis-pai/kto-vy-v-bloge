@@ -55,6 +55,9 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 .btn{flex:1;font:inherit;font-size:16px;border-radius:99px;padding:15px 20px;cursor:pointer;border:0;text-align:center;text-decoration:none;display:inline-block}
 .btn.main{background:linear-gradient(#9b2c3d,#7b1e2e 60%,#651826);color:#fff;border:1px solid var(--gold);box-shadow:0 8px 20px rgba(123,30,46,.25)}
 .btn.main:disabled{opacity:.4;box-shadow:none;cursor:default}
+.nav.col{flex-direction:column;align-items:stretch;gap:6px}
+.backlink{align-self:center;font:inherit;font-size:14px;color:var(--mute);background:none;border:0;padding:10px 16px;cursor:pointer}
+.backlink:hover{color:var(--acc)}
 .btn.ghost{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ink)}
 .err{color:var(--acc);font-size:14px;margin-top:10px;min-height:20px}
 /* результат */
@@ -187,7 +190,7 @@ function render(){
     h += q.chips ? `<div class="chips">${q.opts.map(o=>`<button class="chip ${cur.includes(o)?"sel":""}" data-v="${esc(o)}">${o}</button>`).join("")}</div>`
                  : `<div class="opts">${q.opts.map(o=>`<button class="opt multi ${cur.includes(o)?"sel":""}" data-v="${esc(o)}"><span class="dot"></span>${o}</button>`).join("")}</div>`; }
   const last = i===TOTAL;
-  h += `<div class="nav"><button class="btn ghost" id="back">Назад</button><button class="btn main" id="next">${last?"Узнать результат":"Дальше"}</button></div></div>`;
+  h += `<div class="nav col"><button class="btn main" id="next">${last?"Узнать результат":"Дальше"}</button><button class="backlink" id="back">← Назад</button></div></div>`;
   $("#app").innerHTML = h;
   $("#back").onclick = () => { save(); i--; render(); };
   const next = $("#next");
